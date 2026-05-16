@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://3bjstkjn85u5"]
+
+[ext_resource type="Script" uid="uid://fcfr2vhd61u0" path="res://card_manager.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://btd7lksrk6j6c" path="res://player_hand.gd" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cmls2tx54s8b1" path="res://scenes/card_slot.tscn" id="3_h2yge"]
+
+[node name="main" type="Node2D" unique_id=868022631]
+
+[node name="card_manager" type="Node2D" parent="." unique_id=1139576896]
+script = ExtResource("1_0xm2m")
+
+[node name="card_slot" parent="." unique_id=1668033340 instance=ExtResource("3_h2yge")]
+position = Vector2(291, 323)
+
+[node name="card_slot2" parent="." unique_id=910631043 instance=ExtResource("3_h2yge")]
+position = Vector2(597, 158)
+
+[node name="player_hand" type="Node2D" parent="." unique_id=1297305186]
+script = ExtResource("3_1bvp3")

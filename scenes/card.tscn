@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://o6tvujlh2n2x"]
+
+[ext_resource type="Script" uid="uid://dhwcy1fyve7ew" path="res://scripts/card.gd" id="1_rjlel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjlel"]
+size = Vector2(192, 192)
+
+[node name="card" type="Node2D" unique_id=1745378647]
+position = Vector2(150, 930)
+script = ExtResource("1_rjlel")
+
+[node name="card_image" type="Sprite2D" parent="." unique_id=1541704613]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1220945715]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1659079080]
+shape = SubResource("RectangleShape2D_rjlel")
+
+[node name="rank" type="RichTextLabel" parent="." unique_id=1133659924]
+modulate = Color(0, 0, 0, 1)
+offset_left = 60.0
+offset_top = -90.0
+offset_right = 100.0
+offset_bottom = -50.0
+scale = Vector2(2, 2)
+text = "0"
+
+[node name="type" type="Sprite2D" parent="." unique_id=709049804]
+position = Vector2(-60, -60)
+scale = Vector2(0.5, 0.5)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
