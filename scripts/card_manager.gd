@@ -9,11 +9,13 @@ var screen_size
 var card_being_dragged
 var is_hovering_on_card
 var player_hand_reference
+var enemy_hand_reference
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	player_hand_reference = $"../player_hand"
+	enemy_hand_reference = $"../enemy_hand"
 	
 	$"../input_manager".connect('left_mouse_button_released', on_left_click_released)
 
@@ -22,12 +24,36 @@ func _process(delta: float) -> void:
 	if card_being_dragged:
 		var mouse_pos = get_global_mouse_position()
 		card_being_dragged.position = Vector2(clamp(mouse_pos.x, 0, screen_size.x), clamp(mouse_pos.y, 0, screen_size.y))
+	else:
+		_update_hover()
 
+func _update_hover() -> void:
+	var hovered_card = raycast_check_for_card()
+	
+	if hovered_card:
+		if not is_hovering_on_card:
+			is_hovering_on_card = true
+		highlight_card(hovered_card, true)
+		# reset all other cards
+		for card in get_children():
+			if card != hovered_card:
+				highlight_card(card, false)
+	else:
+		if is_hovering_on_card:
+			is_hovering_on_card = false
+			# reset all cards
+			for card in get_children():
+				highlight_card(card, false)
+
+# from the owner choose the right hand
+func get_hand_for_card(card):
+	if card.card_owner == 'player':
+		return player_hand_reference
+	return enemy_hand_reference
 
 
 func connect_card_signal(card):
-	card.connect('hovered', on_hovered_over_card)
-	card.connect('hovered_off', on_hovered_off_card)
+	pass
 
 func on_left_click_released():
 	if card_being_dragged:
@@ -42,34 +68,32 @@ func finish_drag():
 	
 	var card_slot_found = raycast_check_for_card_slot()
 	
-	if card_slot_found and not card_slot_found.card_in_slot:
-		player_hand_reference.remove_card_from_hand(card_being_dragged)
-		# card dropped in empty slot
-		card_being_dragged.position = card_slot_found.position
+	if card_slot_found and card_slot_found.is_valid_for_card(card_being_dragged):
+		get_hand_for_card(card_being_dragged).remove_card_from_hand(card_being_dragged)
+		card_being_dragged.global_position = card_slot_found.global_position
+		card_being_dragged.scale = Vector2(1, 1)
+		card_being_dragged.z_index = 1
 		
-		# card in slot is not interactable anymore
-		#card_being_dragged.get_node('Area2D/CollisionShape2D').disabled = 2
-		
-		# the slot has a card in it
 		card_slot_found.card_in_slot = true
-		# the card is in a slot
+		card_slot_found.card = card_being_dragged
+		
 		if card_being_dragged.card_slot:
-			# if the card had already a slot, we free it
 			card_being_dragged.card_slot.card_in_slot = false
-		# updating the slot
+			card_being_dragged.card_slot.card = null
 		card_being_dragged.card_slot = card_slot_found
-	# if the card starts from a card slot and end not in one
+		
+		card_slot_found.owner_character.recompute_graph(self)
+		
 	elif card_being_dragged.card_slot:
-		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
-		# we free the slot
+		var old_character = card_being_dragged.card_slot.owner_character
 		card_being_dragged.card_slot.card_in_slot = false
-		
-		# the card is not in a slot anymore
+		card_being_dragged.card_slot.card = null
 		card_being_dragged.card_slot = null
+		get_hand_for_card(card_being_dragged).add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+		old_character.recompute_graph(self)
 	else:
-		player_hand_reference.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
-		
-		
+		get_hand_for_card(card_being_dragged).add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVE_SPEED)
+	
 	card_being_dragged = null
 	
 

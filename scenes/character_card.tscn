@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cuy1m2metqs15"]
+
+[ext_resource type="Script" uid="uid://col8o0mebiird" path="res://scenes/character_card.gd" id="1_b148d"]
+[ext_resource type="Texture2D" uid="uid://655o84rp3dd5" path="res://assets/player/character_bg.png" id="2_b148d"]
+[ext_resource type="Texture2D" uid="uid://c0p662jh6d4iy" path="res://assets/jim.png" id="3_pdvnu"]
+
+[node name="character_card" type="Node2D" unique_id=2098646718]
+script = ExtResource("1_b148d")
+
+[node name="card_image" type="Sprite2D" parent="." unique_id=1756281467]
+texture = ExtResource("2_b148d")
+
+[node name="character" type="Sprite2D" parent="." unique_id=1986952994]
+texture = ExtResource("3_pdvnu")
+
+[node name="hp" type="RichTextLabel" parent="." unique_id=1729006318]
+modulate = Color(0, 0, 0, 1)
+offset_left = 15.0
+offset_top = -85.0
+offset_right = 48.5
+offset_bottom = -50.0
+scale = Vector2(2, 2)
+text = "100"
+shortcut_keys_enabled = false
+horizontal_alignment = 2
+
+[node name="name" type="RichTextLabel" parent="." unique_id=2004199637]
+modulate = Color(0, 0, 0, 1)
+offset_left = -88.0
+offset_top = 41.0
+offset_right = 0.5
+offset_bottom = 64.0
+scale = Vector2(2, 2)
+text = "name"
+horizontal_alignment = 1

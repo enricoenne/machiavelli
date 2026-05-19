@@ -1,31 +1,30 @@
 [gd_scene format=3 uid="uid://3bjstkjn85u5"]
 
 [ext_resource type="Script" uid="uid://fcfr2vhd61u0" path="res://scripts/card_manager.gd" id="1_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://cmls2tx54s8b1" path="res://scenes/card_slot.tscn" id="2_tbgi4"]
+[ext_resource type="Script" uid="uid://dr88vkvknje6" path="res://scenes/main.gd" id="1_o6xl0"]
 [ext_resource type="Script" uid="uid://btd7lksrk6j6c" path="res://scripts/player_hand.gd" id="3_tefeu"]
 [ext_resource type="Texture2D" uid="uid://bth00gj4jq3su" path="res://assets/card_back.png" id="4_o6xl0"]
 [ext_resource type="Script" uid="uid://bvias4gc2mx4t" path="res://scenes/deck.gd" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://cg1pqk0ba5she" path="res://scenes/battlefield.gd" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://dalbt0n2d67g4" path="res://scenes/input_manager.gd" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://cqy6l2ttudchm" path="res://scenes/enemy_hand.gd" id="8_tipki"]
+[ext_resource type="Script" uid="uid://c1e4vt7s3f172" path="res://scenes/game_manager.gd" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://c27y3h1wrlu1y" path="res://assets/end_turn_button.png" id="10_choun"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(192, 192)
 
 [node name="main" type="Node2D" unique_id=868022631]
+script = ExtResource("1_o6xl0")
 
 [node name="card_manager" type="Node2D" parent="." unique_id=1139576896]
 script = ExtResource("1_jyhfs")
-
-[node name="card_slot" parent="." unique_id=1668033340 instance=ExtResource("2_tbgi4")]
-position = Vector2(291, 323)
-
-[node name="card_slot2" parent="." unique_id=910631043 instance=ExtResource("2_tbgi4")]
-position = Vector2(597, 158)
 
 [node name="player_hand" type="Node2D" parent="." unique_id=1297305186]
 script = ExtResource("3_tefeu")
 
 [node name="deck" type="Node2D" parent="." unique_id=261191720]
-position = Vector2(150, 930)
+position = Vector2(150, 960)
 script = ExtResource("4_tbgi4")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="deck" unique_id=973154925]
@@ -50,3 +49,33 @@ shape = SubResource("RectangleShape2D_h2yge")
 
 [node name="input_manager" type="Node2D" parent="." unique_id=423593355]
 script = ExtResource("6_tefeu")
+
+[node name="battlefield" type="Node2D" parent="." unique_id=842110919]
+script = ExtResource("6_o6xl0")
+
+[node name="enemy_hand" type="Node2D" parent="." unique_id=469990111]
+script = ExtResource("8_tipki")
+
+[node name="game_manager" type="Node2D" parent="." unique_id=1761287158]
+script = ExtResource("9_85g3d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=977366024]
+
+[node name="turn_button" type="TextureButton" parent="CanvasLayer" unique_id=950482166]
+offset_left = 1629.0
+offset_top = 906.0
+offset_right = 1873.0
+offset_bottom = 1040.0
+texture_normal = ExtResource("10_choun")
+
+[node name="turn_button_text" type="RichTextLabel" parent="CanvasLayer/turn_button" unique_id=1885076144]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 121.0
+offset_bottom = 66.5
+scale = Vector2(2, 2)
+text = "end turn"
+horizontal_alignment = 1
+vertical_alignment = 1

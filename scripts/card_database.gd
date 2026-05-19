@@ -1,14 +1,12 @@
-const TYPES = {
-	0: 'player',
-	1: 'attack',
-	2: 'defend',
-	3: 'special'
-}
-
 const CARDS = {# type, rank
-	'player_base' = [0, 0],
-	'attack_1' = [1, 1],
-	'defend_1' = [2, 1],
-	'attack_2' = [1, 2],
-	'special_1' = [3, 1]
+	'jim' = ['character', 0, {'ranks': 3, 'types': ['defend', 'attack', 'special']}],
+	'bob' = ['character', 0, {'ranks': 3, 'types': ['defend', 'attack', 'special']}],
+	'hit' = ['attack', 1],
+	'deflect' = ['defend', 1],
+	'shield' = ['defend', 2],
+	'bonk' = ['attack', 2],
+	'yawn' = ['special', 1],
+	'bite' = ['attack', 1],
+	'big bite' = ['attack', 2],
+	'thick skin' = ['defend', 1]
 }

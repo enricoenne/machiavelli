@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk8sde5da4rxw"
-path="res://.godot/imported/special_bg.png-0e112f9356b5649a1762025d3009a468.ctex"
+uid="uid://c27y3h1wrlu1y"
+path="res://.godot/imported/end_turn_button.png-d159c58e55b8143a75fa3380f9f6213b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/special_bg.png"
-dest_files=["res://.godot/imported/special_bg.png-0e112f9356b5649a1762025d3009a468.ctex"]
+source_file="res://assets/end_turn_button.png"
+dest_files=["res://.godot/imported/end_turn_button.png-d159c58e55b8143a75fa3380f9f6213b.ctex"]
 
 [params]
 

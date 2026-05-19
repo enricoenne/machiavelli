@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv7w6p1g3ncgr"
-path="res://.godot/imported/defend_bg.png-5a86d919605355fcc9710edde93f7523.ctex"
+path="res://.godot/imported/defend_bg.png-b5e4e6629cce6ef46c740cf22283d7d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/defend_bg.png"
-dest_files=["res://.godot/imported/defend_bg.png-5a86d919605355fcc9710edde93f7523.ctex"]
+source_file="res://assets/player/defend_bg.png"
+dest_files=["res://.godot/imported/defend_bg.png-b5e4e6629cce6ef46c740cf22283d7d0.ctex"]
 
 [params]
 

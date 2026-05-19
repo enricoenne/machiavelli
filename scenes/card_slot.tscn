@@ -18,3 +18,12 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=810407746]
 shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="rank" type="RichTextLabel" parent="." unique_id=1709106234]
+offset_left = -57.0
+offset_top = -36.0
+offset_right = -18.666664
+offset_bottom = 3.333332
+scale = Vector2(3, 3)
+text = "0"
+horizontal_alignment = 1

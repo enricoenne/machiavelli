@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cuy1m2metqs15"]
+
+[ext_resource type="Script" uid="uid://col8o0mebiird" path="res://scenes/character_card.gd" id="1_b148d"]
+
+[node name="character_card" type="Node2D" unique_id=2098646718]
+script = ExtResource("1_b148d")
+
+[node name="card_image" type="Sprite2D" parent="." unique_id=1756281467]
+
+[node name="character" type="Sprite2D" parent="." unique_id=1986952994]
+
+[node name="hp" type="RichTextLabel" parent="." unique_id=1729006318]
+modulate = Color(0, 0, 0, 1)
+offset_left = 16.0
+offset_top = 34.0
+offset_right = 55.0
+offset_bottom = 73.0
+scale = Vector2(2, 2)
+text = "100"
